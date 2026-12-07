@@ -46,9 +46,29 @@ jobs:
       run: |
         dotnet restore
 
-    - name: Build and Run unit tests
+    - name: Run MTP tests
+      if: matrix.framework != 'net60'
+      shell: pwsh
       run: |
-        dotnet test --no-restore --configuration Release --verbosity normal --framework=${{ matrix.framework }} --logger trx --results-directory "TestResults-${{ matrix.os }}-${{ matrix.framework }}"
+        dotnet run `
+          --project CSRakowski.AsyncStreamsPreparations.Tests/CSRakowski.AsyncStreamsPreparations.Tests.csproj `
+          --configuration Release `
+          --framework ${{ matrix.framework }} `
+          --no-restore `
+          -- `
+          --report-trx `
+          --report-trx-filename "TestResults-${{ matrix.os }}-${{ matrix.framework }}.trx" `
+          --results-directory "TestResults-${{ matrix.os }}-${{ matrix.framework }}"
+
+    - name: Run net60 VSTest tests
+      if: matrix.framework == 'net60'
+      run: |
+        dotnet test CSRakowski.AsyncStreamsPreparations.Tests/CSRakowski.AsyncStreamsPreparations.Tests.csproj `
+          --no-restore `
+          --configuration Release `
+          --framework ${{ matrix.framework }} `
+          --logger trx `
+          --results-directory "TestResults-${{ matrix.os }}-${{ matrix.framework }}"
 
     - name: Upload dotnet test results
       uses: actions/upload-artifact@v7
