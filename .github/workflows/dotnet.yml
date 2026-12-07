@@ -56,11 +56,9 @@ jobs:
           --framework ${{ matrix.framework }} `
           --no-restore `
           -- `
-          --logger trx `
+          --report-trx `
+          --report-trx-filename "TestResults-${{ matrix.os }}-${{ matrix.framework }}.trx" `
           --results-directory "TestResults-${{ matrix.os }}-${{ matrix.framework }}"
-      # Consider adding package: Microsoft.Testing.Extensions.TrxReport
-      #--report-trx `
-      #--report-trx-filename "TestResults-${{ matrix.os }}-${{ matrix.framework }}.trx" `
 
     - name: Run net60 VSTest tests
       if: matrix.framework == 'net60'
