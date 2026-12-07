@@ -57,19 +57,20 @@ jobs:
           --no-restore `
           -- `
           --logger trx `
-          # Consider adding package: Microsoft.Testing.Extensions.TrxReport
-          #--report-trx `
-          #--report-trx-filename "TestResults-${{ matrix.os }}-${{ matrix.framework }}.trx" `
           --results-directory "TestResults-${{ matrix.os }}-${{ matrix.framework }}"
+      # Consider adding package: Microsoft.Testing.Extensions.TrxReport
+      #--report-trx `
+      #--report-trx-filename "TestResults-${{ matrix.os }}-${{ matrix.framework }}.trx" `
 
     - name: Run net60 VSTest tests
       if: matrix.framework == 'net60'
+      shell: pwsh
       run: |
-        dotnet test CSRakowski.AsyncStreamsPreparations.Tests/CSRakowski.AsyncStreamsPreparations.Tests.csproj \
-          --no-restore \
-          --configuration Release \
-          --framework ${{ matrix.framework }} \
-          --logger trx \
+        dotnet test CSRakowski.AsyncStreamsPreparations.Tests/CSRakowski.AsyncStreamsPreparations.Tests.csproj `
+          --no-restore `
+          --configuration Release `
+          --framework ${{ matrix.framework }} `
+          --logger trx `
           --results-directory "TestResults-${{ matrix.os }}-${{ matrix.framework }}"
 
     - name: Upload dotnet test results
